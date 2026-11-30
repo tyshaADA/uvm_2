@@ -1,0 +1,13 @@
+- cmd: load_const
+  b: 9
+  c: 203
+- cmd: read_mem
+  b: 24
+  c: 22
+- cmd: write_mem
+  b: 23
+  c: 26
+- cmd: add
+  b: 31
+  c: 22
+  d: 29
