@@ -1,4 +1,4 @@
-"""Ассемблер УВМ (Вариант №2): трансляция в промежуточное представление."""
+"""Ассемблер УВМ (Вариант №2): трансляция в промежуточный и машинный код."""
 
 import argparse
 from pathlib import Path
@@ -7,10 +7,19 @@ from typing import Any, Callable, Dict, List, Tuple
 import yaml
 
 
+CMD_SIZE = 4
 OP_LOAD = 16
 OP_READ = 12
 OP_WRITE = 53
 OP_ADD = 58
+
+SHIFT_B = 6
+SHIFT_C = 11
+SHIFT_D = 16
+
+MASK_OP = 0x3F
+MASK_REG = 0x1F
+MASK_CONST = 0x3FF
 
 EXIT_SUCCESS = 0
 EXIT_ERROR = 1
@@ -82,12 +91,35 @@ def _parse_single_command(item: Any) -> Instruction:
         raise AssemblerError(f"Неверные операнды в {cmd_name}.") from exc
 
 
-def format_ir(instructions: List[Instruction]) -> str:
-    """Форматирует промежуточное представление в виде полей и значений."""
+def encode_instruction(instr: Instruction) -> bytes:
+    """Кодирует одну промежуточную команду в 4 байта машинного кода."""
+    mnemonic, f = instr
+    word = f["A"] & MASK_OP
+    word |= (f["B"] & MASK_REG) << SHIFT_B
+    if mnemonic == "load_const":
+        word |= (f["C"] & MASK_CONST) << SHIFT_C
+    elif mnemonic in ("read_mem", "write_mem"):
+        word |= (f["C"] & MASK_REG) << SHIFT_C
+    elif mnemonic == "add":
+        word |= (f["C"] & MASK_REG) << SHIFT_C
+        word |= (f["D"] & MASK_REG) << SHIFT_D
+    return word.to_bytes(CMD_SIZE, byteorder="little")
+
+
+def assemble(source_text: str) -> Tuple[List[Instruction], bytes]:
+    """Транслирует текст программы в промежуточный и бинарный форматы."""
+    ir = parse_program(source_text)
+    binary = b"".join(encode_instruction(instr) for instr in ir)
+    return ir, binary
+
+
+def format_bytes(data: bytes) -> str:
+    """Форматирует машинный код в виде шестнадцатеричных байтов по командам."""
     lines: List[str] = []
-    for mnemonic, fields in instructions:
-        parts = [f"{key}={val}" for key, val in fields.items()]
-        lines.append(f"{mnemonic}: ({', '.join(parts)})")
+    for idx in range(0, len(data), CMD_SIZE):
+        chunk = data[idx : idx + CMD_SIZE]
+        hex_bytes = [f"0x{byte:02X}" for byte in chunk]
+        lines.append(", ".join(hex_bytes))
     return "\n".join(lines)
 
 
@@ -98,7 +130,7 @@ def parse_args(argv: List[str] | None = None) -> argparse.Namespace:
         "-i", "--input", required=True, type=Path, help="Входной файл YAML."
     )
     parser.add_argument(
-        "-o", "--output", required=True, type=Path, help="Выходной файл."
+        "-o", "--output", required=True, type=Path, help="Выходной bin-файл."
     )
     parser.add_argument(
         "-t", "--test", action="store_true", help="Режим тестирования."
@@ -114,9 +146,11 @@ def main(argv: List[str] | None = None) -> int:
         return EXIT_ERROR
     try:
         source_text = args.input.read_text(encoding="utf-8")
-        ir = parse_program(source_text)
+        _, binary = assemble(source_text)
+        args.output.write_bytes(binary)
+        print(f"Размер двоичного файла: {len(binary)} байт.")
         if args.test:
-            print(format_ir(ir))
+            print(format_bytes(binary))
         return EXIT_SUCCESS
     except (AssemblerError, yaml.YAMLError) as exc:
         print(f"Ошибка ассемблирования: {exc}", file=sys.stderr)
