@@ -1,0 +1,98 @@
+- {cmd: load_const, b: 0, c: 100}
+- {cmd: load_const, b: 1, c: 10}
+- {cmd: write_mem, b: 1, c: 0}
+- {cmd: load_const, b: 2, c: 200}
+- {cmd: load_const, b: 3, c: 1}
+- {cmd: write_mem, b: 3, c: 2}
+- {cmd: read_mem, b: 2, c: 4}
+- {cmd: add, b: 0, c: 4, d: 5}
+- {cmd: load_const, b: 6, c: 300}
+- {cmd: write_mem, b: 5, c: 6}
+
+- {cmd: load_const, b: 0, c: 101}
+- {cmd: load_const, b: 1, c: 20}
+- {cmd: write_mem, b: 1, c: 0}
+- {cmd: load_const, b: 2, c: 201}
+- {cmd: load_const, b: 3, c: 2}
+- {cmd: write_mem, b: 3, c: 2}
+- {cmd: read_mem, b: 2, c: 4}
+- {cmd: add, b: 0, c: 4, d: 5}
+- {cmd: load_const, b: 6, c: 301}
+- {cmd: write_mem, b: 5, c: 6}
+
+- {cmd: load_const, b: 0, c: 102}
+- {cmd: load_const, b: 1, c: 30}
+- {cmd: write_mem, b: 1, c: 0}
+- {cmd: load_const, b: 2, c: 202}
+- {cmd: load_const, b: 3, c: 3}
+- {cmd: write_mem, b: 3, c: 2}
+- {cmd: read_mem, b: 2, c: 4}
+- {cmd: add, b: 0, c: 4, d: 5}
+- {cmd: load_const, b: 6, c: 302}
+- {cmd: write_mem, b: 5, c: 6}
+
+- {cmd: load_const, b: 0, c: 103}
+- {cmd: load_const, b: 1, c: 40}
+- {cmd: write_mem, b: 1, c: 0}
+- {cmd: load_const, b: 2, c: 203}
+- {cmd: load_const, b: 3, c: 4}
+- {cmd: write_mem, b: 3, c: 2}
+- {cmd: read_mem, b: 2, c: 4}
+- {cmd: add, b: 0, c: 4, d: 5}
+- {cmd: load_const, b: 6, c: 303}
+- {cmd: write_mem, b: 5, c: 6}
+
+- {cmd: load_const, b: 0, c: 104}
+- {cmd: load_const, b: 1, c: 50}
+- {cmd: write_mem, b: 1, c: 0}
+- {cmd: load_const, b: 2, c: 204}
+- {cmd: load_const, b: 3, c: 5}
+- {cmd: write_mem, b: 3, c: 2}
+- {cmd: read_mem, b: 2, c: 4}
+- {cmd: add, b: 0, c: 4, d: 5}
+- {cmd: load_const, b: 6, c: 304}
+- {cmd: write_mem, b: 5, c: 6}
+
+- {cmd: load_const, b: 0, c: 105}
+- {cmd: load_const, b: 1, c: 60}
+- {cmd: write_mem, b: 1, c: 0}
+- {cmd: load_const, b: 2, c: 205}
+- {cmd: load_const, b: 3, c: 6}
+- {cmd: write_mem, b: 3, c: 2}
+- {cmd: read_mem, b: 2, c: 4}
+- {cmd: add, b: 0, c: 4, d: 5}
+- {cmd: load_const, b: 6, c: 305}
+- {cmd: write_mem, b: 5, c: 6}
+
+- {cmd: load_const, b: 0, c: 106}
+- {cmd: load_const, b: 1, c: 70}
+- {cmd: write_mem, b: 1, c: 0}
+- {cmd: load_const, b: 2, c: 206}
+- {cmd: load_const, b: 3, c: 7}
+- {cmd: write_mem, b: 3, c: 2}
+- {cmd: read_mem, b: 2, c: 4}
+- {cmd: add, b: 0, c: 4, d: 5}
+- {cmd: load_const, b: 6, c: 306}
+- {cmd: write_mem, b: 5, c: 6}
+
+- {cmd: load_const, b: 0, c: 107}
+- {cmd: load_const, b: 1, c: 80}
+- {cmd: write_mem, b: 1, c: 0}
+- {cmd: load_const, b: 2, c: 207}
+- {cmd: load_const, b: 3, c: 8}
+- {cmd: write_mem, b: 3, c: 2}
+- {cmd: read_mem, b: 2, c: 4}
+- {cmd: add, b: 0, c: 4, d: 5}
+- {cmd: load_const, b: 6, c: 307}
+- {cmd: write_mem, b: 5, c: 6}
+
+- {cmd: load_const, b: 0, c: 108}
+- {cmd: load_const, b: 1, c: 90}
+- {cmd: write_mem, b: 1, c: 0}
+- {cmd: load_const, b: 2, c: 208}
+- {cmd: load_const, b: 3, c: 9}
+- {cmd: write_mem, b: 3, c: 2}
+- {cmd: read_mem, b: 2, c: 4}
+- {cmd: add, b: 0, c: 4, d: 5}
+- {cmd: load_const, b: 6, c: 308}
+- {cmd: write_mem, b: 5, c: 6}
