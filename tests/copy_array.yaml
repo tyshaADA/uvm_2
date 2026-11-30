@@ -1,0 +1,31 @@
+- {cmd: load_const, b: 1, c: 10}
+- {cmd: load_const, b: 2, c: 20}
+- {cmd: load_const, b: 3, c: 30}
+- {cmd: load_const, b: 4, c: 40}
+
+- {cmd: load_const, b: 0, c: 100}
+- {cmd: write_mem, b: 1, c: 0}
+- {cmd: load_const, b: 0, c: 101}
+- {cmd: write_mem, b: 2, c: 0}
+- {cmd: load_const, b: 0, c: 102}
+- {cmd: write_mem, b: 3, c: 0}
+- {cmd: load_const, b: 0, c: 103}
+- {cmd: write_mem, b: 4, c: 0}
+
+- {cmd: load_const, b: 0, c: 100}
+- {cmd: read_mem, b: 0, c: 5}
+- {cmd: load_const, b: 0, c: 101}
+- {cmd: read_mem, b: 0, c: 6}
+- {cmd: load_const, b: 0, c: 102}
+- {cmd: read_mem, b: 0, c: 7}
+- {cmd: load_const, b: 0, c: 103}
+- {cmd: read_mem, b: 0, c: 8}
+
+- {cmd: load_const, b: 0, c: 200}
+- {cmd: write_mem, b: 5, c: 0}
+- {cmd: load_const, b: 0, c: 201}
+- {cmd: write_mem, b: 6, c: 0}
+- {cmd: load_const, b: 0, c: 202}
+- {cmd: write_mem, b: 7, c: 0}
+- {cmd: load_const, b: 0, c: 203}
+- {cmd: write_mem, b: 8, c: 0}
